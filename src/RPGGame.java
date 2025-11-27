@@ -60,15 +60,15 @@ public class RPGGame {
 
         System.out.println("\n--- Heroes' turn ---");
         for (Hero hero : heroes) {
-            if (hero.getHealth() > 0 &&
-                    boss.getHealth() > 0 &&
-                    !hero.getAbility().equals(boss.getDefence())) {
-
+            if (hero.getHealth() > 0 && boss.getHealth() > 0) {
                 hero.attack(boss);
-                hero.applySuperPower(boss, heroes);
-            } else if (hero.getHealth() > 0 && boss.getHealth() > 0) {
-                System.out.println(hero.getName() + " [" + hero.getAbility() +
-                        "] could not use ability because boss defends from it.");
+                if (!hero.getAbility().equals(boss.getDefence())) {
+                    hero.applySuperPower(boss, heroes);
+                } else {
+                    System.out.println(hero.getName() + " [" + hero.getAbility() +
+                            "] could not use ability because boss defends from it, " +
+                            "but basic attack still hits.");
+                }
             }
         }
 
